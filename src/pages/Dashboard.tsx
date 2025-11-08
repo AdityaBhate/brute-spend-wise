@@ -8,6 +8,8 @@ import { LogOut, Plus, TrendingUp, TrendingDown, Wallet } from "lucide-react";
 import { AddExpenseDialog } from "@/components/AddExpenseDialog";
 import { AddEarningDialog } from "@/components/AddEarningDialog";
 import { toast } from "sonner";
+import { Navigation } from "@/components/Navigation";
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 
 interface DashboardStats {
   totalEarnings: number;
@@ -87,9 +89,13 @@ const Dashboard = () => {
     );
   }
 
+  const COLORS = ["#2BBBA4", "#FF6B9D", "#FFD23F", "#8B5CF6"];
+
   return (
     <div className="min-h-screen p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
+        <Navigation />
+
         {/* Header */}
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4">
@@ -173,11 +179,9 @@ const Dashboard = () => {
             </BrutalCardDescription>
           </BrutalCardHeader>
           <BrutalCardContent>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-4 brutal-border bg-muted">
-                <span className="font-bold uppercase">Monthly Expenses</span>
-                <span className="text-2xl font-black">₹{stats.monthlyExpenses.toFixed(2)}</span>
-              </div>
+            <div className="flex justify-between items-center p-4 brutal-border bg-muted">
+              <span className="font-bold uppercase">Monthly Expenses</span>
+              <span className="text-2xl font-black">₹{stats.monthlyExpenses.toFixed(2)}</span>
             </div>
           </BrutalCardContent>
         </BrutalCard>

@@ -180,6 +180,48 @@ export type Database = {
           },
         ]
       }
+      lending: {
+        Row: {
+          amount: number
+          amount_repaid: number
+          borrower_name: string
+          created_at: string
+          description: string | null
+          due_date: string | null
+          id: string
+          is_fully_repaid: boolean
+          lent_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          amount_repaid?: number
+          borrower_name: string
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          is_fully_repaid?: boolean
+          lent_date?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          amount_repaid?: number
+          borrower_name?: string
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          is_fully_repaid?: boolean
+          lent_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -195,6 +237,93 @@ export type Database = {
           created_at?: string
           id?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      recurring_expenses: {
+        Row: {
+          amount: number
+          category_id: string | null
+          created_at: string
+          description: string | null
+          end_date: string | null
+          frequency: string
+          id: string
+          is_active: boolean
+          name: string
+          next_due_date: string
+          payment_method: string
+          start_date: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          category_id?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          frequency: string
+          id?: string
+          is_active?: boolean
+          name: string
+          next_due_date: string
+          payment_method: string
+          start_date: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          category_id?: string | null
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          frequency?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          next_due_date?: string
+          payment_method?: string
+          start_date?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      savings: {
+        Row: {
+          created_at: string
+          current_amount: number
+          deadline: string | null
+          description: string | null
+          goal_name: string
+          id: string
+          is_completed: boolean
+          target_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_amount?: number
+          deadline?: string | null
+          description?: string | null
+          goal_name: string
+          id?: string
+          is_completed?: boolean
+          target_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_amount?: number
+          deadline?: string | null
+          description?: string | null
+          goal_name?: string
+          id?: string
+          is_completed?: boolean
+          target_amount?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
