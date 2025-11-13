@@ -125,7 +125,7 @@ const Reports = () => {
       <div className="max-w-7xl mx-auto space-y-6">
         <Navigation />
 
-        <h1 className="text-4xl md:text-5xl font-black uppercase">Reports</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase">Reports</h1>
 
         {/* Category Breakdown */}
         <BrutalCard>
@@ -136,7 +136,7 @@ const Reports = () => {
             {categoryData.length === 0 ? (
               <p className="text-center text-muted-foreground font-bold py-8">No expense data available</p>
             ) : (
-              <ResponsiveContainer width="100%" height={400}>
+              <ResponsiveContainer width="100%" height={300} className="sm:h-[400px]">
                 <PieChart>
                   <Pie
                     data={categoryData}
@@ -144,7 +144,7 @@ const Reports = () => {
                     cy="50%"
                     labelLine={false}
                     label={(entry) => `${entry.name}: ₹${entry.value.toFixed(0)}`}
-                    outerRadius={120}
+                    outerRadius={window.innerWidth < 640 ? 80 : 120}
                     fill="#8884d8"
                     dataKey="value"
                   >
@@ -169,11 +169,11 @@ const Reports = () => {
             {monthlyData.length === 0 ? (
               <p className="text-center text-muted-foreground font-bold py-8">No data available</p>
             ) : (
-              <ResponsiveContainer width="100%" height={400}>
+              <ResponsiveContainer width="100%" height={300} className="sm:h-[400px]">
                 <BarChart data={monthlyData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#000" />
-                  <XAxis dataKey="month" style={{ fontWeight: "bold" }} />
-                  <YAxis style={{ fontWeight: "bold" }} />
+                  <XAxis dataKey="month" style={{ fontWeight: "bold", fontSize: window.innerWidth < 640 ? '10px' : '12px' }} />
+                  <YAxis style={{ fontWeight: "bold", fontSize: window.innerWidth < 640 ? '10px' : '12px' }} />
                   <Tooltip formatter={(value: number) => `₹${value.toFixed(2)}`} contentStyle={{ border: "3px solid #000", fontWeight: "bold" }} />
                   <Legend wrapperStyle={{ fontWeight: "bold" }} />
                   <Bar dataKey="earnings" fill="#2BBBA4" stroke="#000" strokeWidth={3} name="Earnings" />

@@ -102,10 +102,10 @@ const Expenses = () => {
       <div className="max-w-7xl mx-auto space-y-6">
         <Navigation />
 
-        <div className="flex justify-between items-center">
-          <h1 className="text-4xl md:text-5xl font-black uppercase">Expenses</h1>
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase">Expenses</h1>
           <AddExpenseDialog onSuccess={fetchData}>
-            <Button className="brutal-border brutal-shadow font-black">
+            <Button className="brutal-border brutal-shadow font-black w-full sm:w-auto">
               <Plus className="w-4 h-4 mr-2" />
               ADD
             </Button>

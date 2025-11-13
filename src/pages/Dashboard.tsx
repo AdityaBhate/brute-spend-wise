@@ -97,17 +97,17 @@ const Dashboard = () => {
         <Navigation />
 
         {/* Header */}
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <div className="brutal-border brutal-shadow-sm p-3 bg-primary">
-              <Wallet className="w-8 h-8" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="brutal-border brutal-shadow-sm p-2 sm:p-3 bg-primary">
+              <Wallet className="w-6 h-6 sm:w-8 sm:h-8" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-black uppercase">Dashboard</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase">Dashboard</h1>
           </div>
           <Button
             onClick={handleSignOut}
             variant="outline"
-            className="brutal-border brutal-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm transition-all font-black"
+            className="brutal-border brutal-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm transition-all font-black w-full sm:w-auto"
           >
             <LogOut className="w-4 h-4 mr-2" />
             SIGN OUT

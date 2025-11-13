@@ -222,6 +222,56 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_todos: {
+        Row: {
+          id: string
+          user_id: string
+          description: string
+          amount: number
+          category_id: string | null
+          payment_method: string
+          is_completed: boolean
+          due_date: string | null
+          notes: string | null
+          created_at: string
+          completed_at: string | null
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          description: string
+          amount: number
+          category_id?: string | null
+          payment_method: string
+          is_completed?: boolean
+          due_date?: string | null
+          notes?: string | null
+          created_at?: string
+          completed_at?: string | null
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          description?: string
+          amount?: number
+          category_id?: string | null
+          payment_method?: string
+          is_completed?: boolean
+          due_date?: string | null
+          notes?: string | null
+          created_at?: string
+          completed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_category"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
