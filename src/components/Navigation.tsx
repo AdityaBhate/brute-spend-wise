@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, List, PieChart, HandCoins, Repeat, PiggyBank, Target, Menu } from "lucide-react";
+import { Home, List, PieChart, HandCoins, Repeat, PiggyBank, Target, Menu, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
@@ -7,6 +7,7 @@ import { useState } from "react";
 const navItems = [
   { to: "/dashboard", icon: Home, label: "Dashboard" },
   { to: "/expenses", icon: List, label: "Expenses" },
+  { to: "/payment-todos", icon: ClipboardList, label: "Payment Todos" },
   { to: "/reports", icon: PieChart, label: "Reports" },
   { to: "/lending", icon: HandCoins, label: "Lending" },
   { to: "/recurring", icon: Repeat, label: "Recurring" },

@@ -13,6 +13,7 @@ import Lending from "./pages/Lending";
 import Recurring from "./pages/Recurring";
 import Savings from "./pages/Savings";
 import Budgets from "./pages/Budgets";
+import PaymentTodos from "./pages/PaymentTodos";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
             <Route path="/recurring" element={<Recurring />} />
             <Route path="/savings" element={<Savings />} />
             <Route path="/budgets" element={<Budgets />} />
+            <Route path="/payment-todos" element={<PaymentTodos />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
